@@ -106,5 +106,36 @@ void main() {
         findsOneWidget,
       );
     });
+
+    testWidgets('Use Case 6: Dashboard opens Cloudinary Image Upload page',
+        (WidgetTester tester) async {
+      DemoAuth.login('admin', 'admin123');
+      await tester.pumpWidget(const StudentApp());
+
+      final textFields = find.byType(TextFormField);
+      await tester.enterText(textFields.at(0), 'admin');
+      await tester.enterText(textFields.at(1), 'admin123');
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+      await tester.pumpAndSettle();
+
+      // Tap Upload Image button on Dashboard
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Upload Image'));
+      await tester.pumpAndSettle();
+
+      // Verify ImageUploadPage renders
+      expect(find.text('Cloudinary Image Upload'), findsOneWidget);
+      expect(find.text('No image selected'), findsOneWidget);
+      expect(find.text('Select Image'), findsOneWidget);
+
+      // Verify Upload Image button is disabled when no image is selected
+      final uploadActionFinder = find.ancestor(
+        of: find.text('Upload Image'),
+        matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+      );
+      final uploadButton = tester.widget<ButtonStyleButton>(uploadActionFinder);
+      expect(uploadButton.onPressed, isNull);
+    });
   });
 }
