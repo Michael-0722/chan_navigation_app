@@ -54,4 +54,6 @@ This activity adds a **Cloudinary Image Upload** module (`lib/image_upload_page.
 
 ## 4. Saved Screenshots in Workspace
 - [screenshots/06_cloudinary_upload_preset.png](file:///c:/Users/micha/Desktop/Flutter/chan_navigation_app/screenshots/06_cloudinary_upload_preset.png) — Cloudinary `student_image_upload` unsigned upload preset configuration.
+- [screenshots/08_selected_image_preview.png](file:///c:/Users/micha/Desktop/Flutter/chan_navigation_app/screenshots/08_selected_image_preview.png) — Selected-image local preview before uploading.
+- [screenshots/09_successful_upload_url.png](file:///c:/Users/micha/Desktop/Flutter/chan_navigation_app/screenshots/09_successful_upload_url.png) — Successful upload showing the uploaded image and returned Cloudinary `secure_url`.
 - [screenshots/07_cloudinary_social_post.png](file:///c:/Users/micha/Desktop/Flutter/chan_navigation_app/screenshots/07_cloudinary_social_post.png) — Social Media post displaying the uploaded Cloudinary image under user `admin`.
